@@ -1,0 +1,18 @@
+Array
+(
+    [status] => SUCCESS
+    [order_id] => ORD17779583981331
+    [message] => Transaction Successfully
+    [result] => Array
+        (
+            [txnStatus] => COMPLETED
+            [orderId] => ORD17779583981331
+            [amount] => 1.00
+            [date] => 2026-05-05 10:49:58
+            [utr] => 931424293416
+            [customer_mobile] => 9258020120
+            [remark1] => test@gmail.com
+            [remark2] => Payment
+        )
+
+)

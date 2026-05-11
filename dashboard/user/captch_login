@@ -1,0 +1,1149 @@
+<?php
+session_start();
+?>
+
+<!DOCTYPE html>
+<html lang="zxx">
+  
+<head>
+  <!-- Basic Page Needs
+  ================================================== -->
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <!-- Mobile Specific Metas
+  ================================================== -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  
+    <!-- SEO Meta Tags -->
+  <meta name="description" content="This is the payment Suolution webiste that provides both Payin and Payout.">
+  <meta name="keywords" content="paymentsoultion, bhart4u, payin,payout, bharatupi">
+  <meta name="author" content="Bharat4U Global IT SOLUTIONS">
+  <meta name="robots" content="index, follow"> <!-- Allows search engines to index the page and follow links -->
+
+  <!-- Open Graph for Social Media -->
+  <meta property="og:title" content="index page">
+  <meta property="og:description" content="This is the payment Suolution webiste that provides both Payin and Payout.">
+  <meta property="og:image" content="https://bharat4utech.com/logowhite.gif"> <!-- URL to a preview image -->
+  <meta property="og:url" content="https://merchant.bharatupi.online/api/user/index.php">
+  <meta property="og:type" content="website">
+
+  <!-- Twitter Card for Social Media -->
+  <meta name="twitter:card" content="This is the payment Suolution webiste that provides both Payin and Payout">
+  <meta name="twitter:title" content="indexpage">
+  <meta name="twitter:description" content="This is the payment Suolution webiste that provides both Payin and Payout.">
+  <meta name="twitter:image" content="https://bharat4utech.com/logowhite.gif">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://merchant.bharatupi.online/api/user/index.php">
+
+
+  <!-- Structured Data (JSON-LD for Rich Snippets) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Your Page Title",
+    "description": "A detailed description of your page for search engines.",
+    "url": "https://yourwebsite.com/"
+  }
+  </script>
+  
+  
+	
+  <title>Bharat UPI || Log in</title>
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/icon" href="../login_usr/images/favicon-16x16.html"/>
+   
+  <!-- Main structure css file -->
+  <link  rel="stylesheet" href="../login_usr/css/login2-style.css">
+  
+  <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+  <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+  <!--[if IE]>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/respond.js/1.4.2/respond.min.js"></script>
+  <![endif]-->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    
+    <style>
+    body {
+      -webkit-user-select: none; /* Disable text selection */
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    body::before {
+      content: ''; /* Prevent right-click by hiding context menu */
+      display: none;
+    }
+  </style>
+  <script>
+    // Disable right-click on the entire page
+    document.addEventListener('contextmenu', function(e) {
+      e.preventDefault();
+    });
+  </script>
+  
+  
+  <style>
+        .pwdMask {
+            position: relative;
+        }
+        .pwdMask .eye-icon {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            z-index: 2;
+        }
+        
+.modal-content {
+    border-radius: 10px;
+}
+
+.modal-header {
+    background-color: #007BFF;
+    color: white;
+}
+
+.otp-input {
+    text-align: center;
+    font-size: 20px;
+    border: 2px solid #007BFF;
+    border-radius: 5px;
+}
+
+.btn-verify {
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 5px;
+    background-color: #28a745;
+    border-color: #28a745;
+}
+
+.btn-verify:hover {
+    background-color: #218838;
+    border-color: #1e7e34;
+}
+.authfy-panel-left  {
+  background: rgb(56,40,44);
+background: linear-gradient(90deg, rgba(56,40,44,1) 100%, rgba(96,35,208,1) 100%);
+}
+
+</style>
+    
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/66c8f34750c10f7a009fcdf6/1i60fckgm';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+ <script id='pixel-script-poptin' src='https://cdn.popt.in/pixel.js?id=6a30097da8eff' async='true'></script> 
+<!--End of Tawk.to Script-->
+  </head>
+  
+  <body>
+      
+      <script src="https://dadevmikey.github.io/The-Holiday-Library/ChristmasOverlay.js"></script>
+<script>
+        // Start snow effect
+    christmasOverlaySnow.enable({
+      snowflakeCount: 100,
+      snowflakeColor: 'white',
+      zIndex: 9999,
+    });
+</script>
+      
+      
+    <!-- Start Preloader -->
+    <div id="preload-block">
+      <div class="square-block"></div>
+    </div>
+    <!-- Preloader End -->
+    
+    
+    
+    <div class="container-fluid">
+  <!-- Brand and Login/Signup Panels -->
+  <div class="row">
+    <div class="col-xs-12 col-sm-7 col-md-5 col-lg-4 authfy-panel-left">
+        
+      <!-- brand-logo -->
+      <div class="brand-logo text-center">
+       <ul> 
+       
+        <?php
+           include 'connection.php';
+    $sql = "SELECT id, logo_name FROM logo_usrpanel ORDER BY id DESC LIMIT 1";  // Change query if needed
+    $result = $conn->query($sql);
+    
+    if ($result->num_rows > 0) {
+        // Fetch the first row (assuming there's only one logo name you want)
+        $row = $result->fetch_assoc();
+        $logo_name = $row['logo_name'];  // Store the logo name
+    } else {
+        echo "No logo found.";
+        $logo_name = '';  // Optional: Set an empty string if no logo is found
+    }
+?>
+
+    <img src="../admin/uploads/<?php echo $logo_name; ?>" width="150" alt="brand-logo">
+
+<style>
+    .capt-container {
+  display: flex;
+  justify-content: space-between;
+}
+
+.captcha-box {
+  font-size: 18px;
+  font-weight: bold;
+  width: 100px; /* Adjust width as needed */
+  text-align: center;
+}
+
+.captcha-input {
+  width: 70%; /* Adjust width as needed */
+}
+
+.captcha-display {
+  display: block;
+  padding: 10px;
+  font-size: 18px;
+  font-weight: bold;
+ color: white;
+  background-color: #7e38f9;
+  border: 2px solid #7e38f9;
+  width: 100%;
+}
+</style>
+       
+        <div class="site_logo">
+                  <li></li> <a class="site_link" href="#">
+                     <!--<img src="https://bharat4utech.com/logowhite.gif" width="150" alt="Site Logo White" />-->
+                    
+                   </a></li>
+                 </div>
+      </div>
+      <!-- authfy-login -->
+      <div class="authfy-login">
+        <!-- panel-login -->
+        <div class="authfy-panel panel-login text-center active">
+          <div class="authfy-heading">
+            <h3 class="auth-title" id="formTitle" style="color:white;">Login to your account</h3>
+          </div>
+          <!-- Login/Signup Form -->
+          <div class="row">
+            <div class="col-xs-12 col-sm-12">
+             <form name="authForm" class="authForm" action="#" method="POST">
+                  <div class="form-group">
+                    <input type="email" class="form-control email" name="email" placeholder="Email address" required>
+                    <button type="button" id="verifyEmail" class="btn btn-danger" style="display: none;">Verify</button>
+                  </div>
+                  <div class="form-group password-group">
+                    <div class="pwdMask">
+                      <input type="password" class="form-control password" name="password" placeholder="Password">
+                      <i class="fas fa-eye eye-icon" id="togglePassword"></i>
+                    </div>
+                  </div>
+                                      
+                 <div class="capt-container" id="captcha_container">
+                      <div class="captcha-box">
+                        <span id="captchaDisplay" class="captcha-display"></span> <!-- Display the generated CAPTCHA here -->
+                      </div>
+                      <div class="captcha-input">
+                        <input type="text" class="form-control email" id="captcha" name="captcha" placeholder="Enter CAPTCHA" required>
+                      </div>
+                    </div>
+                
+                
+                   
+                  <div class="form-group signup-group" style="display: none;">
+                    <input type="text" class="form-control" name="username" placeholder="Full Name" disabled required>
+                    <input type="number" class="form-control" name="phone" placeholder="Phone Number" disabled required>
+                  </div>
+                  <div class="form-group">
+                    <button class="btn btn-lg btn-primary btn-block" id="authButton" name="login" type="submit">Login</button>
+                    
+                    <!-- SIgnup // Turn on after 8AM --> 
+                    <button class="btn btn-lg btn-primary btn-block" id="authButtonsignup" name="signup" type="submit">Signup</button>
+                    <button type="button" id="toggleForm" class="btn btn-link" style="color:white;">Create Merchant Account</button> <br>
+                    
+                    <!--<span class="mt-2" style="color:red;">New registrations are closed. Please try again between 8 AM and 6 PM IST.</span>-->
+                    
+                    <!--<a href="test_api.php" style="color:white"><span style="background-color:green; padding:2px">Register For Demo ID </span></a>-->
+                  </div>
+                </form>
+            </div>
+          </div>
+        </div>
+        
+        <style>
+        body {
+            margin: 0;
+            overflow: hidden; /* Prevent scrollbars */
+            background: black; /* Dark background for contrast */
+        }
+       #canvas {
+            display: block; /* Removes space below canvas */
+            background: transparent; /* Ensure the canvas background is transparent */
+        }
+    </style>
+    
+ <div>
+        <canvas id="canvas"></canvas>
+    </div>
+
+    <script>
+        window.addEventListener("resize", resizeCanvas, false);
+        window.addEventListener("DOMContentLoaded", onLoad, false);
+
+        window.requestAnimationFrame =
+            window.requestAnimationFrame ||
+            window.webkitRequestAnimationFrame ||
+            window.mozRequestAnimationFrame ||
+            window.oRequestAnimationFrame ||
+            window.msRequestAnimationFrame ||
+            function (callback) {
+                window.setTimeout(callback, 1000 / 60);
+            };
+
+        var canvas, ctx, w, h, particles = [], probability = 0.04,
+            xPoint, yPoint;
+
+        function onLoad() {
+            canvas = document.getElementById("canvas");
+            ctx = canvas.getContext("2d");
+            resizeCanvas();
+            window.requestAnimationFrame(updateWorld);
+        }
+
+        function resizeCanvas() {
+            if (!!canvas) {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+            }
+        }
+
+        function updateWorld() {
+            update();
+            paint();
+            window.requestAnimationFrame(updateWorld);
+        }
+
+        function update() {
+            if (particles.length < 500 && Math.random() < probability) {
+                createFirework();
+            }
+            var alive = [];
+            for (var i = 0; i < particles.length; i++) {
+                if (particles[i].move()) {
+                    alive.push(particles[i]);
+                }
+            }
+            particles = alive;
+        }
+
+        function paint() {
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.fillStyle = "rgba(0, 0, 0, 0.05)"; // Slightly transparent background to create a trailing effect
+            ctx.fillRect(0, 0, w, h);
+            ctx.globalCompositeOperation = 'lighter';
+            for (var i = 0; i < particles.length; i++) {
+                particles[i].draw(ctx);
+            }
+        }
+
+        function createFirework() {
+            xPoint = Math.random() * (w - 200) + 100;
+            yPoint = Math.random() * (h - 200) + 100;
+            var nFire = Math.random() * 50 + 100;
+            var c = "rgb(" + (~~(Math.random() * 200 + 55)) + ","
+                + (~~(Math.random() * 200 + 55)) + "," + (~~(Math.random() * 200 + 55)) + ")";
+            for (var i = 0; i < nFire; i++) {
+                var particle = new Particle();
+                particle.color = c;
+                var vy = Math.sqrt(25 - particle.vx * particle.vx);
+                if (Math.abs(particle.vy) > vy) {
+                    particle.vy = particle.vy > 0 ? vy : -vy;
+                }
+                particles.push(particle);
+            }
+        }
+
+        function Particle() {
+            this.w = this.h = Math.random() * 4 + 1;
+
+            this.x = xPoint - this.w / 2;
+            this.y = yPoint - this.h / 2;
+
+            this.vx = (Math.random() - 0.5) * 10;
+            this.vy = (Math.random() - 0.5) * 10;
+
+            this.alpha = Math.random() * 0.5 + 0.5;
+
+            this.color;
+        }
+
+        Particle.prototype = {
+            gravity: 0.05,
+            move: function () {
+                this.x += this.vx;
+                this.vy += this.gravity;
+                this.y += this.vy;
+                this.alpha -= 0.01;
+                if (this.x <= -this.w || this.x >= screen.width ||
+                    this.y >= screen.height ||
+                    this.alpha <= 0) {
+                    return false;
+                }
+                return true;
+            },
+            draw: function (c) {
+                c.save();
+                c.beginPath();
+
+                c.translate(this.x + this.w / 2, this.y + this.h / 2);
+                c.arc(0, 0, this.w, 0, Math.PI * 2);
+                c.fillStyle = this.color;
+                c.globalAlpha = this.alpha;
+
+                c.closePath();
+                c.fill();
+                c.restore();
+            }
+        }
+    </script>
+    
+    
+      </div>
+    </div>
+    
+    <style>
+.slider {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+
+.slider-image {
+  width: 100%; /* Ensure each image takes up full width of the container */
+  flex-shrink: 0; /* Prevent images from shrinking  */
+  height: auto;
+  object-fit: contain; /* Ensures the entire image fits within the container */
+}
+
+
+    .authfy-panel-right {
+  background-color: rgba(45, 56, 94, 0.9);
+  color: #fff;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden; /* Ensure content does not overflow */
+}
+
+.authfy-panel-right .hero-heading {
+  text-align: center;
+}
+
+.authfy-panel-right .headline {
+  display: table;
+  width: 100%;
+  vertical-align: middle;
+}
+
+.authfy-panel-right .headline h3 {
+  color: #fff;
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.slider-container {
+   width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+@keyframes slide-left-right {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(0); }
+  100% { transform: translateX(100%); }
+}
+
+.bottom-info {
+  text-align: center;
+  padding-bottom: 20px;
+}
+    </style>
+    
+    <!-- Hero Heading for Larger Screens -->
+  <div class="col-md-7 col-lg-8 authfy-panel-right hidden-xs hidden-sm">
+  <div class="hero-heading">
+    <div class="headline">
+      <h3>Welcome to BHARAT4U TECHNOLOGIES</h3>
+      <p>Seamless Payments Software</p>
+    </div>
+  </div>
+
+  <!-- Middle Section: Image Slider -->
+  <div class="slider-container">
+    <div class="slider">
+      <img src="../login_usr/images/slide_1.png" alt="Bank Icon 1" class="slider-image">
+      <img src="../login_usr/images/slide_2.png" alt="Bank Icon 2" class="slider-image">
+      <img src="../login_usr/images/slide_3.png" alt="Bank Icon 3" class="slider-image">
+      <img src="../login_usr/images/slide_4.png" alt="Bank Icon 4" class="slider-image">
+    </div>
+  </div>
+  
+  <!-- Bottom Section: Helpline and Visitor Counter -->
+  <div class="bottom-info">
+    <p>Helpline: <b>8167469019</b> || Complaint Desk: <b>+91 7316980190</b></p>
+    <a href='http://www.freevisitorcounters.com'>free visitor counters</a> <script type='text/javascript' src='https://www.freevisitorcounters.com/auth.php?id=dbf94aa634117a24ae026ee3289fc79c0b157e0c'></script>
+<script type="text/javascript" src="https://www.freevisitorcounters.com/en/home/counter/1272741/t/5"></script>
+  </div>
+</div>
+
+  </div>
+</div>
+
+
+
+
+
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const slider = document.querySelector('.slider');
+  const images = document.querySelectorAll('.slider-image');
+  let currentIndex = 0;
+
+  function slideNext() {
+    currentIndex++;
+    if (currentIndex >= images.length) {
+      currentIndex = 0; // Reset to first image after the last one
+    }
+    slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+  }
+
+  function slidePrevious() {
+    if (currentIndex > 0) {
+      currentIndex--;
+    } else {
+      currentIndex = images.length - 1; // Jump to the last image if at the first one
+    }
+    slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+  }
+
+  // Automatically slide to the next image every 3 seconds
+  setInterval(slideNext, 3000);
+});
+
+
+</script>
+
+
+<!-- OTP Modal -->
+<div class="modal fade" id="otpModal" tabindex="-1" role="dialog" aria-labelledby="otpModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="otpModalLabel">Enter OTP!</h5>
+                <p>Check your email for the OTP. </p>
+            </div>
+            <div class="modal-body">
+                <input type="text" class="form-control otp-input" id="otpInput" placeholder="Enter OTP" inputmode="numeric" pattern="[0-9]*" maxlength="6">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary btn-verify" id="verifyOtpButton">Verify OTP</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Ensure only login form is shown initially
+            document.querySelector('.password-group').style.display = 'block';
+            document.querySelectorAll('.signup-group').forEach(group => group.style.display = 'none');
+            document.getElementById('verifyEmail').style.display = 'none';
+            document.getElementById('authButton').style.display = 'block';
+            document.getElementById('authButtonsignup').style.display = 'none';
+            document.getElementById('authButtonsignup').disabled = true;
+            document.getElementById('toggleForm').textContent = 'Signup for new user';
+            document.getElementById('formTitle').textContent = 'Login to your account';
+        });
+
+        document.getElementById('toggleForm').addEventListener('click', function() {
+            var passwordGroup = document.querySelector('.password-group');
+            var signupGroups = document.querySelectorAll('.signup-group');
+            var emailField = document.querySelector('.email');
+            var verifyButton = document.getElementById('verifyEmail');
+            var authButton = document.getElementById('authButton');
+            var authButtonSignup = document.getElementById('authButtonsignup');
+            var isLogin = passwordGroup.style.display !== 'none';
+            var formTitle = document.getElementById('formTitle');
+
+            if (isLogin) {
+                // Switching to signup
+                passwordGroup.style.display = 'none';
+                signupGroups.forEach(group => group.style.display = 'block');
+                emailField.disabled = false;
+                verifyButton.style.display = 'inline-block';
+                authButton.style.display = 'none';
+                authButtonSignup.style.display = 'block';
+                
+                captcha_container.style.display = 'none';
+                // captchaDisplay.style.display = 'none';
+                
+                authButtonSignup.disabled = true; // Initially disable signup button
+                this.textContent = 'Back to login';
+                formTitle.textContent = 'Signup for a new account';
+            } else {
+                // Switching to login
+                passwordGroup.style.display = 'block';
+                signupGroups.forEach(group => group.style.display = 'none');
+                verifyButton.style.display = 'none';
+                authButton.style.display = 'block';
+                
+                captcha_container.style.display = 'block';
+                // captchaDisplay.style.display = 'block';
+                
+                authButtonSignup.style.display = 'none';
+                formTitle.textContent = 'Login to your account';
+                this.textContent = 'Signup for new user';
+            }
+        });
+
+     document.getElementById("verifyEmail").addEventListener("click", function() {
+    var email = document.querySelector('input[name="email"]').value;
+
+    if (email) {
+        // Make AJAX request to generate OTP
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", "generate_otp.php", true);
+        xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+        xhr.onreadystatechange = function() {
+            if (xhr.readyState === XMLHttpRequest.DONE) {
+                if (xhr.status === 200) {
+                    var response = JSON.parse(xhr.responseText);
+                    if (response.success) {
+                        // Show OTP modal if OTP generation is successful
+                        $('#otpModal').modal('show');
+                    } else {
+                        alert(response.message); // Show error message
+                    }
+                } else {
+                    alert("An error occurred. Please try again.");
+                }
+            }
+        };
+        xhr.send("email=" + encodeURIComponent(email));
+    } else {
+        alert("Please enter an email address.");
+    }
+});
+
+        document.getElementById("verifyOtpButton").addEventListener("click", function() {
+            var otp = document.getElementById("otpInput").value;
+            var email = document.querySelector('input[name="email"]').value;
+
+            if (otp) {
+                // Make AJAX request to verify OTP
+                var xhr = new XMLHttpRequest();
+                xhr.open("POST", "verify_otp.php", true);
+                xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+                xhr.onreadystatechange = function() {
+                    if (xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
+                        var response = xhr.responseText.trim();
+                        if (response === "success") {
+                            alert("Email verified successfully!");
+                            document.querySelector('input[name="username"]').disabled = false;
+                            document.querySelector('input[name="phone"]').disabled = false;
+                            document.getElementById('authButtonsignup').disabled = false; // Enable signup button
+                            $('#otpModal').modal('hide');
+
+                            // Change verify button text to indicate success
+                            var verifyButton = document.getElementById('verifyEmail');
+                            verifyButton.innerHTML = 'Mail is verified <i class="fas fa-check-circle"></i>';
+                            verifyButton.classList.remove('btn-danger');
+                            verifyButton.classList.add('btn-success');
+                            verifyButton.disabled = true; // Disable further clicks
+                        } else if (response === "failure") {
+                            alert("Invalid OTP, please try again!");
+                        }
+                    }
+                };
+                xhr.send("email=" + encodeURIComponent(email) + "&otp=" + encodeURIComponent(otp));
+            } else {
+                alert("Please enter the OTP.");
+            }
+        });
+    </script>
+
+
+    
+    <!-- Javascript Files -->
+
+    <!-- initialize jQuery Library -->
+    <script src="../login_usr/js/jquery-2.2.4.min.js"></script>
+  
+    <!-- for Bootstrap js -->
+    <script src="../login_usr/js/bootstrap.min.js"></script>
+  
+    <!-- Custom js-->
+    <script src="../login_usr/js/custom.js"></script>
+  
+  </body>	
+</html>
+
+
+<!-- Signup Function -->
+
+<?php
+include('connection.php');
+
+if (isset($_POST['signup'])) {
+    
+   $email = filter_var($_POST['email'], FILTER_SANITIZE_EMAIL);
+   if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        echo "<script>
+                alert('Invalid email format.');
+                window.location.href = 'index.php';
+              </script>";
+        exit;
+    }
+    
+   $username = filter_var($_POST['username'], FILTER_SANITIZE_STRING);
+    // Optionally, enforce rules like alphanumeric with specific length
+    if (!preg_match('/^[a-zA-Z0-9]{3,20}$/', $username)) {
+        echo "<script>
+                alert('Invalid username. Only alphanumeric characters allowed, 3-20 characters long.');
+                window.location.href = 'index.php';
+              </script>";
+        exit;
+    }
+    
+    
+    $phone = filter_var($_POST['phone'], FILTER_SANITIZE_NUMBER_INT);
+    $phone = preg_replace('/[^0-9]/', '', $phone);
+    if (!preg_match('/^[0-9]{10}$/', $phone)) {
+        echo "<script>
+                alert('Invalid phone number. Only 10 digits allowed.');
+                window.location.href = 'index.php';
+              </script>";
+        exit;
+    }
+    
+    $password = generatePassword(8); // Randomly generated password
+    $pin = generatePIN();  // Randomly generated pin
+
+     $usr_id = generateRandomString(10);
+     date_default_timezone_set('Asia/Kolkata');
+    $add_date = date('Y-m-d H:i:s');
+
+    // Set the user status
+    $status = 'active';
+    
+        // Generate a random 10-digit number
+    $randomNumber = mt_rand(1000000000, 9999999999);
+
+    // Create the ID with the prefix "BAHARAT"
+    $mid = "BAHARAT" . $randomNumber;
+    $key = generateApiKey();
+
+    // Turn on after 8AM
+    $stmt1 = $conn->prepare("INSERT INTO newusr (usr_id, add_date, uname, phone, email, pass, pin, status,mid, api_key) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?,?)");
+    $stmt1->bind_param("ssssssssss", $usr_id, $add_date, $username, $phone, $email, $password, $pin, $status,$mid, $key);
+     
+     if ($stmt1->execute()) {
+         
+
+    $to = $email;
+    $subject = 'Registration Notification';
+    $message = '
+    <html>
+    <body style="font-family: Arial, sans-serif; font-size: 14px; color: #333;">
+        <div style="max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #ddd; border-radius: 5px;">
+            <h2 style="color: #623fee; text-align: left;">Welcome to BharatUPI!</h2>
+            <p>Dear ' . $username . ',</p>
+            <p>Welcome aboard to Bharat4u Technologies! We are delighted to have you as part of our team. This email contains your account details to access our systems.</p>
+            
+            <div style="background-color: #f9f9f9; padding: 10px; border: 1px solid #ddd; border-radius: 5px; margin-bottom: 20px;">
+                <p><strong>Username:</strong> ' . $email . '</p>
+                <p><strong>Password:</strong> ' . $password . '</p>
+                <p><strong>Pin:</strong> ' . $pin . '</p>
+                <p>Please keep this information secure and do not share it with anyone. We recommend changing your password upon your first login for added security.</p>
+            </div>
+            
+            <p>To get started, please follow these steps:</p>
+            <ol>
+                <li>Access the Login Page: Go to <a href="https://merchant.bharatupi.online/api/user/index.php" style="color: #4CAF50;">https://merchant.bharatupi.online/api/user/index.php</a></li>
+                <li>Enter Your Credentials: Use the username and password provided in this email to log in.</li>
+                <li>Explore Our Systems: Once logged in, you will have access to our various systems and tools to support you in your role.</li>
+            </ol>
+            
+            <p>Our team is here to assist you with any questions or technical support you may need. If you encounter any issues or have any questions during the onboarding process, please don’t hesitate to reach out to our support team at <a href="mailto:bharat4uofficial@gmail.com" style="color: #4CAF50;">bharat4uofficial@gmail.com</a>.</p>
+            <p>Once again, welcome to Bharat4u Technologies! We are confident that you will make a valuable contribution to our team.</p>
+            <p>Best regards,</p>
+            <p>BHARAT4U TECHNOLOGIES<br>Onboarding Team<br>BHARAT4U TECHNOLOGIES<br><a href="mailto:bharat4uofficial@gmail.com" style="color: #4CAF50;">bharat4uofficial@gmail.com</a></p>
+            <div style="text-align: left;">
+                <img src="https://bharatupi.online/logomin.png" alt="BharatUPI" style="max-width: 150px; margin-bottom: 20px;">
+            </div>
+        </div>
+       
+    </body>
+    </html>
+    ';
+    
+    $headers = 'MIME-Version: 1.0' . "\r\n";
+    $headers .= 'Content-type: text/html; charset=UTF-8' . "\r\n";
+    $headers .= 'From: onboard@bharat4utech.com' . "\r\n";
+    $headers .= 'Cc: bharat4uofficial@gmail.com' . "\r\n";
+    $headers .= 'X-Mailer: PHP/' . phpversion();
+    
+    // Send the email
+    mail($to, $subject, $message, $headers);
+    
+        echo "<script>alert('Registration Successfully ! Login Details shared to Your Email id');</script>";
+            echo '<script>window.location="index.php"</script>';
+    } else {
+        echo "<script>alert('Register Failed Try Again!');</script>";
+            echo '<script>window.location="index.php"</script>';
+    }
+    
+}
+
+   function generateRandomString($length = 10) {
+        $characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        $charactersLength = strlen($characters);
+        $randomString = '';
+        for ($i = 0; $i < $length; $i++) {
+            $randomString .= $characters[rand(0, $charactersLength - 1)];
+        }
+        return $randomString;
+    }
+    
+    function generatePassword($length) {
+    $charset = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    $password = "";
+    $charsetLength = strlen($charset);
+    for ($i = 0; $i < $length; $i++) {
+        $randomIndex = rand(0, $charsetLength - 1);
+        $password .= $charset[$randomIndex];
+    }
+    return $password;
+}
+
+function generatePIN() {
+    $pin = "";
+    for ($i = 0; $i < 4; $i++) {
+        $pin .= rand(0, 9); // Generate a random digit (0-9)
+    }
+    return $pin;
+}
+
+function generateApiKey() {
+    $characters = 'abcdefghijklmnopqrstuvwxyz0123456789';  // Define available characters (lowercase letters only)
+    $key = '';  // Initialize the key string
+    $length = 16;  // Define the desired length of the key
+
+    // Generate the key by randomly picking characters
+    for ($i = 0; $i < $length; $i++) {
+        $key .= $characters[random_int(0, strlen($characters) - 1)];
+    }
+
+    return $key;
+}
+
+    
+?>
+
+
+
+
+<!-- Login Function -->
+
+
+<?php
+include('connection.php');
+
+session_start();
+
+
+// function generatePANID() {
+//     // Generate the first 5 letters
+//     $letters = strtoupper(substr(str_shuffle("ABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, 5));
+    
+//     // Generate the next 4 digits
+//     $numbers = str_pad(rand(0, 9999), 4, '0', STR_PAD_LEFT);
+    
+//     // Generate the last letter
+//     $lastLetter = strtoupper(substr(str_shuffle("ABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, 1));
+    
+//     // Concatenate all parts to form the PAN ID
+//     return $letters . $numbers . $lastLetter;
+// }
+
+// Function to generate a 10-digit transaction ID
+function generateClientTxnId() {
+    $randomNumbers = '';
+    for ($i = 0; $i < 10; $i++) {
+        $randomNumbers .= mt_rand(0, 9); // Generates a random number between 0 and 9
+    }
+    return $randomNumbers;
+}
+
+
+if (isset($_POST['login'])) {
+    $email = $_POST['email'];
+    $pass = $_POST['password'];
+
+    // Prepare and bind parameters to prevent SQL injection
+    $stmt = $conn->prepare("SELECT * FROM newusr WHERE email = ? AND pass = ?");
+    $stmt->bind_param("ss", $email, $pass);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    if (!$result) {
+        echo mysqli_error($conn);
+    }
+
+    $row = $result->fetch_assoc();
+
+    if ($row) {
+        $id = $row['id'];
+        $usr_id = $row['usr_id'];
+        $name = $row['uname'];
+        $email = $row['email'];
+        $phone = $row['phone'];
+        $status = $row['status'];
+        $mid = $row['mid'];
+        // $api_called = $row['goter_va']; // Assuming you have this field in your table
+        $api_called = $row['api_called'];
+        
+        if ($status === 'active') {
+            $_SESSION['is_login'] = true;
+            $_SESSION['id'] = $id;
+            $_SESSION['usr_id'] = $usr_id;
+            $_SESSION['uname'] = $name;
+            $_SESSION['email'] = $email;
+            $_SESSION['phone'] = $phone;
+            $_SESSION['mid'] = $mid;
+
+            // Check if API has already been called
+            if ($api_called !== '1') {
+                
+                echo '<script>window.location="verify_pin.php"</script>';
+                
+                // // VA Anvieno
+                
+                // // Generate transaction ID
+                // $ref_no = generateClientTxnId();
+                
+                // $postData = [
+                //     'customer_name' => $_SESSION['uname'],
+                //     'mobile' => $_SESSION['phone'],
+                //     'email' => $_SESSION['email'],
+                //     'ref_no' => $ref_no,
+                // ];
+                
+                // // Convert the PHP array to JSON
+                // $postDataJson = json_encode($postData);
+
+                // // cURL to hit the API
+                // $url = 'https://partner.anvineo.com/api/va_api/create_va';
+                // $ch = curl_init($url);
+                // curl_setopt($ch, CURLOPT_HTTPHEADER, [
+                //     'PPI: AP1016',
+                //     'AUTH: DBB81F32-9951-4736-9918-2D431A653F0F',
+                //     'SIGN: 074d8f890c8d3a27bbf0dbeff07e85631f31c853f24331a962024e53be9b6b60',
+                //     'Content-Type: application/json'
+                // ]);
+                // curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+                // curl_setopt($ch, CURLOPT_POST, true);
+                // curl_setopt($ch, CURLOPT_POSTFIELDS, $postDataJson);
+
+                // $response = curl_exec($ch);
+                // curl_close($ch);
+                
+                // $responseData = json_decode($response, true);
+
+                // if ($responseData['res_code'] === '101' && $responseData['msg'] === 'success') {
+                //     // Insert details into the virtual_account table
+                //     $full_va_number = $responseData['data']['Full_VA_Number'];
+                //     $status_reason = $responseData['data']['Status_Reason'];
+                //     $status = $responseData['data']['Status'];
+                //     $ref_no = $responseData['data']['ref_no'];
+
+                //     $insertStmt = $conn->prepare("INSERT INTO virtual_account (usr_id, name, accno,ref_no, status) VALUES (?, ?, ?, ?, ?)");
+                //     $insertStmt->bind_param("sssss", $id, $name, $full_va_number,$ref_no, $status);
+                //     $insertStmt->execute();
+                //     $insertStmt->close();
+
+                //     // Update the user record to indicate the API has been called
+                //     $updateStmt = $conn->prepare("UPDATE newusr SET api_called = '1' WHERE usr_id = ?");
+                //     $updateStmt->bind_param("s", $usr_id);
+                //     $updateStmt->execute();
+                //     $updateStmt->close();
+
+                //     // Redirect to verify pin page
+                //     echo '<script>window.location="verify_pin.php"</script>';
+                // } else {
+                //     echo "<script>alert('API request failed: " . $responseData['msg'] . "');</script>";
+                // }
+                
+
+                //VA GOTr
+                // // Generate PANID
+                // $pan_no = generatePANID();
+                // date_default_timezone_set('Asia/Kolkata');
+                // $currentDateTime = date('Y-m-d H:i:s');
+                
+                
+                //  $postData = [
+                //     'mid' => 'G166442946',
+                //     'mkey' => 'BABU142241',
+                //     'name' => $name,
+                //     'mobile' => $phone,
+                //     'address'=> 'Kolkata',
+                //     'pan'=> $pan_no
+                // ];
+                
+                // $postDataJson = json_encode($postData);
+                
+                // // cURL to hit the API
+                // $url = 'https://dashboard.goterpay.com/api/v3/va/create';
+                // $ch = curl_init($url);
+                // curl_setopt($ch, CURLOPT_HTTPHEADER, [
+                //     'Content-Type: application/json'
+                // ]);
+                // curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+                // curl_setopt($ch, CURLOPT_POST, true);
+                // curl_setopt($ch, CURLOPT_POSTFIELDS, $postDataJson);
+                
+                // $response = curl_exec($ch);
+                // curl_close($ch);
+                
+                // // Decode the API response
+                // $responseArray = json_decode($response, true);
+                
+                // // Check if the response status is "SUCCESS"
+                // if ($responseArray['Status'] === 'SUCCESS') {
+                //     $account_number = $responseArray['Account_Number'];
+                //     $account_name = $responseArray['Account_Name'];
+                //     $status = $responseArray['Status'];
+                
+                //     // Insert details into the virtual_account table
+                //     $insertStmt = $conn->prepare("INSERT INTO va_goter (usr_id,created_at, account_number, name, pan_no, status) VALUES (?, ?,?, ?, ?, ?)");
+                //     $insertStmt->bind_param("ssssss", $id,$currentDateTime, $account_number, $account_name, $pan_no, $status);
+                //     $insertStmt->execute();
+                //     $insertStmt->close();
+                
+                //     // Update the user record to indicate the API has been called
+                //     $updateStmt = $conn->prepare("UPDATE newusr SET goter_va = '1' WHERE id = ?");
+                //     $updateStmt->bind_param("s", $id);
+                //     $updateStmt->execute();
+                //     $updateStmt->close();
+                
+                //     // Redirect to verify pin page
+                //     echo '<script>window.location="verify_pin.php"</script>';
+                    
+                // } else {
+                //     echo "<script>alert('API request failed: " . $responseArray['Message'] . "');</script>";
+                // }
+                
+                
+            } else {
+                // Redirect to verify pin page if API has already been called
+                echo '<script>window.location="verify_pin.php"</script>';
+            }
+        } else {
+            echo "<script>alert('Your account is deactivated. Please contact admin.');</script>";
+        }
+    } else {
+        echo "<script>alert('Invalid email and password');</script>";
+    }
+
+    $stmt->close();
+}
+?>
+
+
+
+  <script>
+        document.getElementById('togglePassword').addEventListener('click', function () {
+            const passwordInput = document.querySelector('.password');
+            const eyeIcon = this;
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.classList.remove('fa-eye');
+                eyeIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.classList.remove('fa-eye-slash');
+                eyeIcon.classList.add('fa-eye');
+            }
+        });
+    </script>
+    
+    
+    
+<script>
+    // Function to generate a random alphanumeric CAPTCHA
+    function generateCaptcha() {
+        var characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var captchaLength = 6;
+        var captcha = '';
+        for (var i = 0; i < captchaLength; i++) {
+            var randomIndex = Math.floor(Math.random() * characters.length);
+            captcha += characters[randomIndex];
+        }
+        return captcha;
+    }
+
+    // Display the CAPTCHA on the page
+    function refreshCaptcha() {
+        document.getElementById('captchaDisplay').innerText = generateCaptcha();
+    }
+    refreshCaptcha();
+
+    // Validate the CAPTCHA input when the form is submitted
+    document.getElementById('authButton').addEventListener('click', function(event) {
+        var captchaInput = document.getElementById('captcha');
+        var userCaptcha = captchaInput.value.trim(); // Trim whitespace
+        var generatedCaptcha = document.getElementById('captchaDisplay').innerText;
+
+        if (!userCaptcha) {
+            // Check if the input is empty
+            event.preventDefault(); // Prevent form submission
+            alert('Captcha field cannot be empty. Please enter the CAPTCHA.');
+            captchaInput.value = ''; // Clear the input field
+            refreshCaptcha(); // Regenerate the CAPTCHA
+        } else if (userCaptcha !== generatedCaptcha) {
+            // Check if the input does not match the CAPTCHA
+            event.preventDefault(); // Prevent form submission
+            alert('Wrong Captcha. Please try again.');
+            captchaInput.value = ''; // Clear the input field
+            refreshCaptcha(); // Regenerate the CAPTCHA
+        }
+    });
+</script>
+

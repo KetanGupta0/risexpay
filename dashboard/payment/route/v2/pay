@@ -1,0 +1,254 @@
+<?php
+// Get the values from the URL
+$orderId = isset($_GET['orderId']) ? $_GET['orderId'] : null;
+$amt = isset($_GET['amount']) ? $_GET['amount'] : "0.00";
+$mid = isset($_GET['mid']) ? $_GET['mid'] : null;
+
+if ($orderId) {
+    $paymentUrl_1 = 'https://merchant.bharatupi.online/api/payment/route/v2/v1/pay.php?orderId=' . urlencode($orderId);
+    $paymentUrl_2 = 'https://merchant.bharatupi.online/api/payment/route/v2/v6/pay.php?orderId=' 
+        . urlencode($orderId) . '&amount=' . urlencode($amt);
+    $paymentUrl_2_paytm = 'https://merchant.bharatupi.online/api/payment/route/v2/v6_app/pay.php?orderId=' 
+        . urlencode($orderId) . '&amount=' . urlencode($amt);
+        
+    $paymentUrl_3 = 'https://merchant.bharatupi.online/api/payment/route/v2/upi_id/featch_dynamic_upi.php?orderId=' 
+        . urlencode($orderId) . '&amount=' . urlencode($amt). '&mid=' . urlencode($mid);
+} else {
+    $paymentUrl_1 = $paymentUrl_2 = $paymentUrl_3 = null;
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        body {
+            background-color: #f9f9f9;
+        }
+        .payment-container {
+            margin: 20px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            width: 100%; /* Default to 100% for all screens */
+        }
+        .timer {
+            font-size: 18px;
+            color: #ff0000;
+        }
+        iframe {
+            width: 100%;
+            height: 300px;
+            border: none;
+        }
+        .merchant-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .merchant-name {
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            flex-grow: 1;
+        }
+        .logo-container img, .footer-icons img {
+            max-width: 80%;
+            height: auto;
+        }
+        
+        
+        @media (max-width: 768px) {
+            .merchant-header {
+                text-align: center;
+            }
+            .order-info {
+                margin-top: 15px;
+                text-align: center;
+            }
+             .payment-container {
+        width: 100%; /* 50% width for medium and larger screens */
+    }
+        }
+        /* Loading overlay styles */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.9);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .loading-overlay.active {
+            display: flex;
+        }
+        .spinner-border {
+            width: 3rem;
+            height: 3rem;
+        }
+        .loading-text {
+            margin-top: 10px;
+            font-size: 18px;
+            color: #333;
+        }
+    </style>
+    <script>
+        let timerDuration = 240; // 4 minutes in seconds
+        function startTimer() {
+            const timerElement = document.getElementById('timer');
+            const interval = setInterval(() => {
+                if (timerDuration <= 0) {
+                    clearInterval(interval);
+                    window.location.href = 'failed.php';
+                } else {
+                    const minutes = Math.floor(timerDuration / 60);
+                    const seconds = timerDuration % 60;
+                    timerElement.textContent = `${minutes}m ${seconds}s`;
+                    timerDuration--;
+                }
+            }, 1000);
+        }
+
+        function loadContent(method) {
+            const iframe = document.getElementById('payment-iframe');
+            if (method === 'upi_qr') {
+                iframe.src = "<?php echo htmlspecialchars($paymentUrl_1); ?>";
+            } else if (method === 'upi_qr2') {
+                iframe.src = "<?php echo $paymentUrl_2; ?>";
+            } else if (method === 'paytmapp') {
+                 iframe.src = "<?php echo $paymentUrl_2_paytm; ?>";
+            } else if (method === 'vpa') {
+                  window.location.href = "<?php echo $paymentUrl_3; ?>";
+            }
+        }
+    </script>
+</head>
+<body onload="startTimer(); document.getElementById('payment-iframe').src = '<?php echo htmlspecialchars($paymentUrl_1); ?>';">
+    <div class="container payment-container mx-auto p-3 p-md-4" style="max-width: 900px;">
+        <!-- Header Section -->
+        <div class="merchant-header d-flex align-items-center justify-content-between flex-wrap">
+    <!-- Left: Logo -->
+        <div class="logo-container">
+            <img src="https://bharat4utech.com/logowhite.gif" alt="bharat4utech" class="img-fluid" style="max-height: 60px;">
+        </div>
+    
+        <!-- Center: MID and Trusted Seller -->
+        <div class="d-flex align-items-center justify-content-center flex-grow-1 text-center">
+            <h5 class="text-primary mb-0 mx-3">MID: <?php echo htmlspecialchars($mid); ?></h5>
+            <img src="https://img.freepik.com/premium-vector/trusted-seller-badge-green-checkmark-verified-reliable-vendors-icon_100456-19833.jpg" 
+                 alt="Trusted Seller" class="img-fluid" style="max-height: 40px;">
+        </div>
+    
+        <!-- Right: Order ID and Amount -->
+        <div class="text-end">
+            <h6 class="mb-1">Order ID: <span class="text-primary"><?php echo htmlspecialchars($orderId); ?></span></h6>
+            <h6>Amount: <span class="text-success">&#8377; <?php echo htmlspecialchars($amt); ?></span></h6>
+        </div>
+    </div>
+
+
+        <!-- Payment Methods -->
+        <div class="row">
+            <div class="col-lg-4 col-md-12 mb-4">
+                <h5>Select Payment Mode</h5>
+                <div class="payment-method">
+                    <button class="btn btn-primary w-100 mb-2" onclick="loadContent('upi_qr')">UPI QR</button>
+                    <button class="btn btn-primary w-100 mb-2" onclick="loadContent('upi_qr2')">UPI QR 2</button>
+                    <button class="btn btn-primary w-100 mb-2" onclick="loadContent('paytmapp')">Using Paytm App</button>
+                    <button class="btn btn-primary w-100 mb-2" onclick="loadContent('vpa')">Using VPA ID</button>
+                </div>
+            </div>
+
+            <!-- Iframe Section -->
+            <div class="col-lg-8 col-md-12">
+                <h5>Payment Section</h5>
+                <iframe id="payment-iframe" src=""></iframe>
+            </div>
+        </div>
+
+        <!-- Expiry and Footer -->
+        <div class="row mt-4">
+            <div class="col-md-6 text-center text-md-start">
+                <p class="timer">Link will expire in: <span id="timer"></span></p>
+                <small>After successful payment click here...</small><br>
+                <a href="success.php" class="btn btn-success" onclick="confirmRedirect(event)">Click Here to Redirect</a>
+                <div id="loadingOverlay" class="loading-overlay">
+                    <div>
+                        <div class="spinner-border text-success" role="status"></div>
+                        <div class="loading-text">Redirecting... Please wait</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+                <div class="footer-icons">
+                    <img src="v1/image/13.png" alt="Footer Logo" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+
+ <script>
+ const orderId = <?php echo json_encode($orderId); ?>;
+ 
+    async function confirmRedirect(event) {
+        event.preventDefault(); // Prevent default link behavior
+        const userConfirmed = confirm("Are you sure you want to redirect?");
+
+        if (userConfirmed) {
+            showLoadingScreen();
+
+            try {
+                // Send AJAX request to check_status.php
+                const response = await fetch('check_status.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: `order_id=${encodeURIComponent(orderId)}`,
+                });
+
+                const result = await response.json();
+                
+                console.log("API Response:", result.message);
+
+               // Check response and handle accordingly
+                if (result.message === "Transaction not done yet") {
+                    alert("Transaction Pending. Please complete the transaction.");
+                } else {
+                    window.location.href = "success.php"; // Redirect if transaction is successful
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert("An error occurred while checking the transaction status.");
+            } finally {
+                hideLoadingScreen();
+            }
+        }
+    }
+
+    function showLoadingScreen() {
+        const loadingOverlay = document.getElementById("loadingOverlay");
+        loadingOverlay.classList.add("active");
+    }
+
+    function hideLoadingScreen() {
+        const loadingOverlay = document.getElementById("loadingOverlay");
+        loadingOverlay.classList.remove("active");
+    }
+</script>

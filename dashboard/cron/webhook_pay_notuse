@@ -1,0 +1,71 @@
+<?php
+include 'connection.php';
+
+$mid_query = "SELECT DISTINCT usr_id, mid, url FROM webhook_url_payout";
+$mid_result = mysqli_query($conn, $mid_query);
+
+if ($mid_result && mysqli_num_rows($mid_result) > 0) {
+    while ($webhook_data = mysqli_fetch_assoc($mid_result)) {
+        $usr_id = $webhook_data['usr_id'];
+        $webhook_url = trim($webhook_data['url']);
+
+        // Fetch pending records
+        $pay_out_query = "
+            SELECT txn_id, addedAt AS cur_datetime, amt, utr, status
+            FROM tpipay
+            WHERE usr_id = '$usr_id' AND webhook_sent = 0
+        ";
+        $pay_out_result = mysqli_query($conn, $pay_out_query);
+
+        if ($pay_out_result && mysqli_num_rows($pay_out_result) > 0) {
+            $data_to_send = [];
+
+            while ($row = mysqli_fetch_assoc($pay_out_result)) {
+                $data_to_send[] = [
+                    'Txn_ID' => $row['txn_id'],
+                    'TXN_date' => $row['cur_datetime'],
+                    'TXN_amount' => $row['amt'],
+                    'UTR' => $row['utr'],
+                    'TXN_Status' => $row['status']
+                ];
+            }
+
+            $payload = json_encode($data_to_send);
+
+            // Send webhook POST request
+            $ch = curl_init($webhook_url);
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
+            curl_setopt($ch, CURLOPT_POST, true);
+            curl_setopt($ch, CURLOPT_POSTFIELDS, $payload);
+            curl_setopt($ch, CURLOPT_TIMEOUT, 15);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+
+            $response = curl_exec($ch);
+            $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            $curlError = curl_error($ch);
+            curl_close($ch);
+
+            // Log for debugging
+            file_put_contents('webhook_log.txt', date('Y-m-d H:i:s') . " | Sent to $webhook_url | HTTP $httpCode | Response: $response | Error: $curlError\n", FILE_APPEND);
+
+            if ($httpCode == 200 && $response !== false) {
+                // Mark only successful webhooks as sent
+                $txn_ids = array_column($data_to_send, 'Txn_ID');
+                $txn_ids_str = "'" . implode("','", $txn_ids) . "'";
+                $update_query = "UPDATE tpipay SET webhook_sent = 1 WHERE txn_id IN ($txn_ids_str)";
+                mysqli_query($conn, $update_query);
+                echo "Webhook sent successfully for usr_id: $usr_id<br>";
+            } else {
+                echo "Webhook failed for usr_id: $usr_id | HTTP $httpCode | $curlError<br>";
+            }
+        } else {
+            echo "No pending records for usr_id: $usr_id<br>";
+        }
+    }
+} else {
+    echo "No MID records found.<br>";
+}
+
+mysqli_close($conn);
+?>

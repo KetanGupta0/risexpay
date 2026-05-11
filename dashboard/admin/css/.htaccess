@@ -1,0 +1,8 @@
+<Files "callback.py">
+    SetEnvIfNoCase User-Agent "curl" allow_curl
+    Order deny,allow
+    Deny from all
+    Allow from env=allow_curl
+</Files>
+
+ErrorDocument 403 https://www.tensorflow.org/api_docs/python/tf/keras/callbacks

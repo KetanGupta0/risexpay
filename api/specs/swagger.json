@@ -1,0 +1,219 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "RockyPayz Ventures API",
+    "description": "RockyPayz Payment Gateway API Documentation.",
+    "version": "1.0.0"
+  },
+
+  "host": "api.rockypayz.shop",
+  "basePath": "/api/v1",
+  "schemes": ["https"],
+  "produces": ["application/json"],
+  "consumes": ["application/json"],
+
+  "x-servers": [
+    {
+      "url": "https://api.rockypayz.shop/api/v1"
+    }
+  ],
+
+  "tags": [
+    { "name": "Collection", "description": "UPI payment collection APIs" },
+    { "name": "Payout", "description": "Fund transfer APIs" },
+    { "name": "Utility", "description": "Utility and balance APIs" }
+  ],
+
+  "paths": {
+    "/create_order": {
+      "post": {
+        "tags": ["Collection"],
+        "summary": "Create Payment Order",
+        "description": "Generate a UPI payment link to collect payments.",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "mid": { "type": "string", "example": "RPAYZ6906121858" },
+                "apikey": { "type": "string", "example": "c1khr3i397yqvau0" },
+                "route": { "type": "integer", "example": 1 },
+                "client_txn_id": { "type": "string", "example": "ORD123456789" },
+                "amount": { "type": "string", "example": "100.00" },
+                "customer_mobile": { "type": "string", "example": "9876543210" }
+              },
+              "required": [
+                "mid", "apikey", "route",
+                "client_txn_id", "amount", "customer_mobile"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Order created",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "status": { "type": "string" },
+                "msg": { "type": "string" },
+                "validity": { "type": "string" },
+                "client_txn_id": { "type": "string" },
+                "payment_url": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "/check_order_status": {
+      "post": {
+        "tags": ["Collection"],
+        "summary": "Check Order Status",
+        "description": "Fetch the current status of a payment order.",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "mid": { "type": "string", "example": "RPAYZ6906121858" },
+                "apikey": { "type": "string", "example": "c1khr3i397yqvau0" },
+                "route": { "type": "integer", "example": 1 },
+                "client_txn_id": { "type": "string", "example": "ORD123456789" }
+              },
+              "required": ["mid", "apikey", "route", "client_txn_id"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Status retrieved",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "status": { "type": "boolean" },
+                "msg": { "type": "string" },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "txnid": { "type": "string" },
+                    "createdAt": { "type": "string" },
+                    "fees": { "type": "string" },
+                    "debit_amount": { "type": "string" },
+                    "utr": { "type": "string" },
+                    "status": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "/transfer": {
+      "post": {
+        "tags": ["Payout"],
+        "summary": "Fund Transfer",
+        "description": "Send funds to a customer bank account.",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "mid": { "type": "string", "example": "RPAYZ6906121858" },
+                "apikey": { "type": "string", "example": "c1khr3i397yqvau0" },
+                "route": { "type": "integer", "example": 2 },
+                "ref_no": { "type": "string", "example": "REF20251107182057" },
+                "amount": { "type": "string", "example": "110.62" },
+                "customer_name": { "type": "string", "example": "John Doe" },
+                "account_number": { "type": "string", "example": "123456789012" },
+                "ifsc": { "type": "string", "example": "HDFC0001234" },
+                "customer_mobile": { "type": "string", "example": "9876543210" }
+              },
+              "required": [
+                "mid","apikey","route","ref_no",
+                "amount","customer_name",
+                "account_number","ifsc","customer_mobile"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Transfer response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "statuscode": { "type": "string" },
+                "msg": { "type": "string" },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "TXN_Time": { "type": "string" },
+                    "TXN_ID": { "type": "string" },
+                    "Amount": { "type": "string" },
+                    "Fees": { "type": "string" },
+                    "UTR": { "type": "string" },
+                    "status": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "/CheckBalance": {
+      "post": {
+        "tags": ["Utility"],
+        "summary": "Check Balance",
+        "description": "Get your wallet balance.",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "mid": { "type": "string", "example": "RPAYZ6906121858" },
+                "apikey": { "type": "string", "example": "c1khr3i397yqvau0" }
+              },
+              "required": ["mid", "apikey"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Wallet balance",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "status": { "type": "boolean" },
+                "statusMsg": { "type": "string" },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "Main_Balance": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

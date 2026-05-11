@@ -1,0 +1,108 @@
+<?php
+
+$txnrefnote = $_POST['PAYID'];  // PAYID == txn ref
+$amount = $_POST['amount'];
+
+// $txnrefnote = 469889372;  // PAYID == txn ref 167693320, 488195864 , 469889372
+// $amount = 11;
+
+$url = 'https://www.freecharge.in/thv/listv3?fcAppType=MSITE';
+
+$payload = json_encode([
+    "isAndroid" => false,
+    "fromDate" => null,
+    "toDate" => null,
+    "paymentStatus" => "",
+    "paymentDirection" => ""
+]);
+
+$headers = [
+    'Content-Type: application/json',
+    'Cookie: app_fc=uE7hVQspD47b02A-fZuobDV0_7DXudvVjx3KRVZr84rq5XrpzVv9fRw2pyBU46ESnO-hi2Af8GPbJX0mkE3SHCLtGzebRG668HygCjhQu_MKQzVnLRQbpTe-Orwi5EDL',
+    'Content-Length: ' . strlen($payload)
+];
+
+$ch = curl_init($url);
+
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+curl_setopt($ch, CURLOPT_POST, true);
+curl_setopt($ch, CURLOPT_POSTFIELDS, $payload);
+curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+
+$response = curl_exec($ch);
+
+if (curl_errno($ch)) {
+    echo 'Request Error:' . curl_error($ch);
+} else {
+    $responseData = json_decode($response, true);
+    
+    // echo '<pre>';
+    // print_r($responseData);
+    // echo '</pre>';
+    
+    if (isset($responseData['data']['globalTransactions'])) {
+        $transactions = $responseData['data']['globalTransactions'];
+        $found = false;
+        $matchedTransaction = null;
+
+        foreach ($transactions as $transaction) {
+            if (
+                $transaction['txnType'] == "PAYMENT" &&
+                $transaction['isUPI'] == true &&
+                $transaction['txnDetails']['status'] == "SUCCESS" &&
+                $transaction['txnDetails']['paymentDirection'] == "CREDIT"
+            ) {
+                if (isset($transaction['billerInfo']['billerMetaData'])) {
+                    foreach ($transaction['billerInfo']['billerMetaData'] as $metaData) {
+                        if ($metaData['sectionHeading'] == "Payment Information") {
+                            foreach ($metaData['sectionDetails'] as $detail) {
+                                if (
+                                    $detail['name'] == "Comments" &&
+                                    $detail['value'] == $txnrefnote
+                                ) {
+                                    $found = true;
+                                    $matchedTransaction = $transaction;  // Store the matched transaction
+                                    break 3;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        if ($found) {
+            echo 'Success: Transaction found and verified.<br>';
+            echo 'Transaction details:<br>';
+            
+            date_default_timezone_set('Asia/Kolkata');
+            // Display the full matched transaction details
+            echo '<pre>';
+            
+            // print_r($matchedTransaction['billerInfo']['billerMetaData']['1']['sectionDetails']['1']['value']); echo '<br>';
+            
+            
+            echo 'Recived From: ' . str_replace('Received from ', '', $matchedTransaction['title']) . '<br>';
+            echo 'UPI_ID: ' . $matchedTransaction['subtitle'] . '<br>';
+            echo 'Timestamp: ' . date("Y-m-d H:i:s", $matchedTransaction['txnDetails']['timestamp'] / 1000) . '<br>';
+            echo 'Status: ' . $matchedTransaction['txnDetails']['status'] . '<br>';
+            echo 'Amount: ' . $matchedTransaction['txnDetails']['amount'] . '<br>';
+            echo 'TXN_ID: ' . $matchedTransaction['txnDetails']['globalTxnId'] . '<br>';
+            echo 'UPI_ref: ' . $matchedTransaction['billerInfo']['billerMetaData']['1']['sectionDetails']['1']['value'] . '<br>';
+            
+            
+            // print_r($matchedTransaction);
+            
+            
+            
+            echo '</pre>';
+            
+        } else {
+            echo 'Pending: Transaction not found or not successful.';
+        }
+    } else {
+        echo 'No transactions found in the response.';
+    }
+}
+
+curl_close($ch);

@@ -1,0 +1,236 @@
+
+=============================
+2026-04-29 04:51:08
+GET DATA
+Array
+(
+)
+=============================
+
+=============================
+2026-04-29 04:51:08
+POST DATA
+Array
+(
+)
+=============================
+
+=============================
+2026-04-29 04:51:08
+RAW INPUT
+{"service_request_id":"450da47f-3061-4085-a3f8-0b2e9afa7241","client_customer_id":"AK Singh _1777438141","client_request_id":"ORD1777438141","payment_system":"PAYTM","status":"PAID","amount":1.0,"amount_paid":1.0,"payment_info":{"payment_at":"2026-04-29T04:50:47+00:00","amount":1.0,"payee_upi_id":"paytmqr28100505010111a18iij69ig@paytm","payer_upi_id":"88***21@naviaxis","rrn":"648553721752"},"payment_url":"https://p2l8.com?pr_id=450da47f-3061-4085-a3f8-0b2e9afa7241","status_updated_at":"2026-04-29T04:49:01.555525+00:00","expires_at":"2026-04-29T05:04:01.555049+00:00","notes":{"purpose":"monthly subscription","invoice_id":"INV-2023-05-001"}}=============================
+
+=============================
+2026-04-29 04:51:08
+DECODED JSON
+Array
+(
+    [service_request_id] => 450da47f-3061-4085-a3f8-0b2e9afa7241
+    [client_customer_id] => AK Singh _1777438141
+    [client_request_id] => ORD1777438141
+    [payment_system] => PAYTM
+    [status] => PAID
+    [amount] => 1
+    [amount_paid] => 1
+    [payment_info] => Array
+        (
+            [payment_at] => 2026-04-29T04:50:47+00:00
+            [amount] => 1
+            [payee_upi_id] => paytmqr28100505010111a18iij69ig@paytm
+            [payer_upi_id] => 88***21@naviaxis
+            [rrn] => 648553721752
+        )
+
+    [payment_url] => https://p2l8.com?pr_id=450da47f-3061-4085-a3f8-0b2e9afa7241
+    [status_updated_at] => 2026-04-29T04:49:01.555525+00:00
+    [expires_at] => 2026-04-29T05:04:01.555049+00:00
+    [notes] => Array
+        (
+            [purpose] => monthly subscription
+            [invoice_id] => INV-2023-05-001
+        )
+
+)
+=============================
+
+=============================
+2026-04-29 04:51:08
+HEADERS
+Array
+(
+    [Host] => risexpay.in
+    [Accept-Encoding] => gzip
+    [X-Forwarded-Proto] => https
+    [X-Real-IP] => 103.111.113.194
+    [X-Real-Port] => 48654
+    [X-Forwarded-For] => 103.111.113.194
+    [X-Forwarded-Port] => 443
+    [X-Port] => 443
+    [X-LSCACHE] => 1
+    [Content-Length] => 647
+    [Accept] => */*
+    [User-Agent] => python-httpx/0.28.1
+    [X-SIGNATURE] => 96322c37cd9b053814180e12f6c8ea60386c1989bd84b93f6892f8c4f7aeac6a
+    [Content-Type] => application/json
+)
+=============================
+
+=============================
+2026-04-29 04:51:08
+FULL REQUEST
+Array
+(
+    [GET] => Array
+        (
+        )
+
+    [POST] => Array
+        (
+        )
+
+    [RAW] => {"service_request_id":"450da47f-3061-4085-a3f8-0b2e9afa7241","client_customer_id":"AK Singh _1777438141","client_request_id":"ORD1777438141","payment_system":"PAYTM","status":"PAID","amount":1.0,"amount_paid":1.0,"payment_info":{"payment_at":"2026-04-29T04:50:47+00:00","amount":1.0,"payee_upi_id":"paytmqr28100505010111a18iij69ig@paytm","payer_upi_id":"88***21@naviaxis","rrn":"648553721752"},"payment_url":"https://p2l8.com?pr_id=450da47f-3061-4085-a3f8-0b2e9afa7241","status_updated_at":"2026-04-29T04:49:01.555525+00:00","expires_at":"2026-04-29T05:04:01.555049+00:00","notes":{"purpose":"monthly subscription","invoice_id":"INV-2023-05-001"}}
+    [JSON] => Array
+        (
+            [service_request_id] => 450da47f-3061-4085-a3f8-0b2e9afa7241
+            [client_customer_id] => AK Singh _1777438141
+            [client_request_id] => ORD1777438141
+            [payment_system] => PAYTM
+            [status] => PAID
+            [amount] => 1
+            [amount_paid] => 1
+            [payment_info] => Array
+                (
+                    [payment_at] => 2026-04-29T04:50:47+00:00
+                    [amount] => 1
+                    [payee_upi_id] => paytmqr28100505010111a18iij69ig@paytm
+                    [payer_upi_id] => 88***21@naviaxis
+                    [rrn] => 648553721752
+                )
+
+            [payment_url] => https://p2l8.com?pr_id=450da47f-3061-4085-a3f8-0b2e9afa7241
+            [status_updated_at] => 2026-04-29T04:49:01.555525+00:00
+            [expires_at] => 2026-04-29T05:04:01.555049+00:00
+            [notes] => Array
+                (
+                    [purpose] => monthly subscription
+                    [invoice_id] => INV-2023-05-001
+                )
+
+        )
+
+)
+=============================
+
+=============================
+2026-04-29 05:53:45
+RAW INPUT
+{"service_request_id":"b690f285-8953-40c1-9396-3c637073ae14","client_customer_id":"AK Singh _1777441991","client_request_id":"ORD1777441991","payment_system":"PAYTM","status":"PAID","amount":1.0,"amount_paid":1.0,"payment_info":{"payment_at":"2026-04-29T05:53:33+00:00","amount":1.0,"payee_upi_id":"paytmqr28100505010111a18iij69ig@paytm","payer_upi_id":"88***21@nyes","rrn":"001983677244"},"payment_url":"https://p2l8.com?pr_id=b690f285-8953-40c1-9396-3c637073ae14","status_updated_at":"2026-04-29T05:53:11.980206+00:00","expires_at":"2026-04-29T06:08:11.977785+00:00","notes":{"purpose":"monthly subscription","invoice_id":"INV-2023-05-001"}}=============================
+
+=============================
+2026-04-29 05:53:45
+DECODED JSON
+Array
+(
+    [service_request_id] => b690f285-8953-40c1-9396-3c637073ae14
+    [client_customer_id] => AK Singh _1777441991
+    [client_request_id] => ORD1777441991
+    [payment_system] => PAYTM
+    [status] => PAID
+    [amount] => 1
+    [amount_paid] => 1
+    [payment_info] => Array
+        (
+            [payment_at] => 2026-04-29T05:53:33+00:00
+            [amount] => 1
+            [payee_upi_id] => paytmqr28100505010111a18iij69ig@paytm
+            [payer_upi_id] => 88***21@nyes
+            [rrn] => 001983677244
+        )
+
+    [payment_url] => https://p2l8.com?pr_id=b690f285-8953-40c1-9396-3c637073ae14
+    [status_updated_at] => 2026-04-29T05:53:11.980206+00:00
+    [expires_at] => 2026-04-29T06:08:11.977785+00:00
+    [notes] => Array
+        (
+            [purpose] => monthly subscription
+            [invoice_id] => INV-2023-05-001
+        )
+
+)
+=============================
+
+=============================
+2026-04-29 05:54:20
+RAW INPUT
+{"service_request_id":"b55fcfdf-69fc-4e93-9b42-4ab7b3ab6d40","client_customer_id":"AK Singh _1777441709","client_request_id":"ORD1777441709","payment_system":"PAYTM","status":"PAID","amount":1.0,"amount_paid":1.0,"payment_info":{"payment_at":"2026-04-29T05:48:44+00:00","amount":1.0,"payee_upi_id":"paytmqr28100505010111a18iij69ig@paytm","payer_upi_id":"88***21@naviaxis","rrn":"648554248181"},"payment_url":"https://p2l8.com?pr_id=b55fcfdf-69fc-4e93-9b42-4ab7b3ab6d40","status_updated_at":"2026-04-29T05:48:29.920614+00:00","expires_at":"2026-04-29T06:03:29.917183+00:00","notes":{"purpose":"monthly subscription","invoice_id":"INV-2023-05-001"}}=============================
+
+=============================
+2026-04-29 05:54:20
+DECODED JSON
+Array
+(
+    [service_request_id] => b55fcfdf-69fc-4e93-9b42-4ab7b3ab6d40
+    [client_customer_id] => AK Singh _1777441709
+    [client_request_id] => ORD1777441709
+    [payment_system] => PAYTM
+    [status] => PAID
+    [amount] => 1
+    [amount_paid] => 1
+    [payment_info] => Array
+        (
+            [payment_at] => 2026-04-29T05:48:44+00:00
+            [amount] => 1
+            [payee_upi_id] => paytmqr28100505010111a18iij69ig@paytm
+            [payer_upi_id] => 88***21@naviaxis
+            [rrn] => 648554248181
+        )
+
+    [payment_url] => https://p2l8.com?pr_id=b55fcfdf-69fc-4e93-9b42-4ab7b3ab6d40
+    [status_updated_at] => 2026-04-29T05:48:29.920614+00:00
+    [expires_at] => 2026-04-29T06:03:29.917183+00:00
+    [notes] => Array
+        (
+            [purpose] => monthly subscription
+            [invoice_id] => INV-2023-05-001
+        )
+
+)
+=============================
+
+=============================
+2026-04-29 06:03:42
+RAW INPUT
+{"service_request_id":"82420a62-eeb0-488d-b15b-268d1a33a8c8","client_customer_id":"AK Singh _1777442589","client_request_id":"ORD1777442589","payment_system":"PAYTM","status":"PAID","amount":1.0,"amount_paid":1.0,"payment_info":{"payment_at":"2026-04-29T06:03:26+00:00","amount":1.0,"payee_upi_id":"paytmqr28100505010111a18iij69ig@paytm","payer_upi_id":"88***21@nyes","rrn":"001983866465"},"payment_url":"https://p2l8.com?pr_id=82420a62-eeb0-488d-b15b-268d1a33a8c8","status_updated_at":"2026-04-29T06:03:09.600096+00:00","expires_at":"2026-04-29T06:18:09.596696+00:00","notes":{"purpose":"monthly subscription","invoice_id":"INV-2023-05-001"}}=============================
+
+=============================
+2026-04-29 06:03:42
+DECODED JSON
+Array
+(
+    [service_request_id] => 82420a62-eeb0-488d-b15b-268d1a33a8c8
+    [client_customer_id] => AK Singh _1777442589
+    [client_request_id] => ORD1777442589
+    [payment_system] => PAYTM
+    [status] => PAID
+    [amount] => 1
+    [amount_paid] => 1
+    [payment_info] => Array
+        (
+            [payment_at] => 2026-04-29T06:03:26+00:00
+            [amount] => 1
+            [payee_upi_id] => paytmqr28100505010111a18iij69ig@paytm
+            [payer_upi_id] => 88***21@nyes
+            [rrn] => 001983866465
+        )
+
+    [payment_url] => https://p2l8.com?pr_id=82420a62-eeb0-488d-b15b-268d1a33a8c8
+    [status_updated_at] => 2026-04-29T06:03:09.600096+00:00
+    [expires_at] => 2026-04-29T06:18:09.596696+00:00
+    [notes] => Array
+        (
+            [purpose] => monthly subscription
+            [invoice_id] => INV-2023-05-001
+        )
+
+)
+=============================

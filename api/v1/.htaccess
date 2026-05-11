@@ -1,0 +1,14 @@
+# Enable mod_rewrite
+RewriteEngine On
+
+# Redirect requests with .php to clean URL
+RewriteCond %{THE_REQUEST} \s/([^\s]+)\.php [NC]
+RewriteRule ^ %1 [R=301,L]
+
+# Internally rewrite clean URLs to corresponding PHP files
+RewriteRule ^create_order$ create_order.php [L]
+RewriteRule ^transfer$ transfer.php [L]
+RewriteRule ^check_order_status$ check_order_status.php [L]
+RewriteRule ^CheckBalance$ CheckBalance.php [L]
+RewriteRule ^paymentlink$ paymentlink.php [L]
+RewriteRule ^paymentintent$ paymentintent.php [L]

@@ -1,0 +1,22 @@
+Step 1. pay.php 
+
+Line 260 - Fill Any Amount
+Line 262 - Fill Any Freechrge UPI ID
+Line 264 - Fill Any Name Your Show In Payment Page
+
+Step 2 . Edit Status.php
+
+Line 17 - Replace Enter Cookie Token TO Your Token
+
+
+Step 3 . Success.php
+
+Line 84 - Fill Any Name Show In Payment Sussess Page
+
+Step 4 . Failed.php
+
+Line 84 - Fill Any Name Show In Payment Failed Page
+
+Any Help Message Me On Whatsapp - 9151346065 Or Visit - webdyno.shop
+
+

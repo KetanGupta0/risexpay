@@ -1,0 +1,32 @@
+
+
+==== 2026-05-05 07:24:07 ====
+METHOD: POST
+POST:
+Array
+(
+    [status] => SUCCESS
+    [order_id] => ORD17779656658591
+    [message] => Transaction Successfully
+    [result] => Array
+        (
+            [txnStatus] => COMPLETED
+            [orderId] => ORD17779656658591
+            [amount] => 1.00
+            [date] => 2026-05-05 12:51:05
+            [utr] => 338708839761
+            [customer_mobile] => 7739028390
+            [remark1] => test@gmail.com
+            [remark2] => Payment
+        )
+
+)
+
+RAW:
+status=SUCCESS&order_id=ORD17779656658591&message=Transaction+Successfully&result%5BtxnStatus%5D=COMPLETED&result%5BorderId%5D=ORD17779656658591&result%5Bamount%5D=1.00&result%5Bdate%5D=2026-05-05+12%3A51%3A05&result%5Butr%5D=338708839761&result%5Bcustomer_mobile%5D=7739028390&result%5Bremark1%5D=test%40gmail.com&result%5Bremark2%5D=Payment
+========================WEBHook=====
+
+
+==== 2026-05-05 07:24:41 ====
+METHOD: GET
+========================Response=====

@@ -1,0 +1,30 @@
+G SxU1 sa&payerEmail=abc@gmail.com&payerMobile=9089876787&clientTxnId=1375&payerAddress=NA&amount=1.0&clientCode=BAPA81&paidAmount=1.0&paymentMode=UPI&bankName=BOB&amountType=INR&status=SUCCESS&statusCode=0000&challanNumber=null&sabpaisaTxnId=519411608241016489&sabpaisaMessage=null&bankMessage=null&bankErrorCode=null&sabpaisaErrorCode=null&bankTxnId=101202422912948222&transDate=Fri Aug 16 22:03:03 IST 2024&udf1=NA&udf2=NA&udf3=NA&udf4=NA&udf5=NA&udf6=NA&udf7=NA&udf8=NA&udf9=null&udf10=null&udf11=null&udf12=null&udf13=null&udf14=null&udf15=null&udf16=null&udf17=null&udf18=null&udf19=null&udf20=null
+
+Payment Success Page
+Thank You, Your payment for Rs. 1.0 is SUCCESS. You can have your reciept by clicking on print button given below.
+Payer Name:
+Payer Email: abc@gmail.com
+Payer Mobile: 9089876787
+
+Client Transaction ID: 1375
+
+Payer Address: NA
+Amount: 1.0
+Client Code: BAPA81
+Paid Amount: 1.0
+Payment Mode: UPI
+Bank Name: BOB
+Amount Type: INR
+Status: SUCCESS
+Status Code: 0000
+Challan Number: null
+SabPaisa Transaction ID: 519411608241016489
+SabPaisa Message: null
+Bank Message: null
+Bank Error Code: null
+SabPaisa Error Code: null
+Bank Transaction ID: 101202422912948222
+Transaction Date: Fri Aug 16 22:03:03 IST 2024
+Print Receipt Download Prospectus
+
+Note: You can print recipt any time if required.

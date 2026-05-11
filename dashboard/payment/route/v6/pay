@@ -1,0 +1,125 @@
+<?php
+// Step 1: Get the orderId from the URL
+$orderId = isset($_GET['orderId']) ? $_GET['orderId'] : null;
+$amount= isset($_GET['amount']) ? $_GET['amount'] : null;
+// $orderId = 5181724562;
+
+if ($orderId) {
+    // Step 2: Fetch the paylink from the database based on orderId
+    $paylink = fetchPaylinkFromDatabase($orderId);
+} else {
+    echo "Order ID not provided!";
+    exit;
+}
+
+// Function to fetch the paylink from the gwspay table in the database
+function fetchPaylinkFromDatabase($orderId) {
+    include'connection.php';
+
+    // Prepare the SQL statement
+    $stmt = $conn->prepare("SELECT paylink FROM payin_v6 WHERE orderId = ?");
+    $stmt->bind_param("s", $orderId);
+
+    // Execute the query
+    $stmt->execute();
+
+    // Bind the result to a variable
+    $stmt->bind_result($paylink);
+
+    // Fetch the result
+    if ($stmt->fetch()) {
+        return $paylink;
+    } else {
+        return null;
+    }
+
+    // Close the statement and connection
+    $stmt->close();
+    $conn->close();
+}
+?>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Page - BharatUPI</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f9f9f9;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin: 20px auto;
+        }
+        .logo-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .logo-container img {
+            max-width: 120px;
+        }
+        .order-id {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-top: 15px;
+        }
+        iframe {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0);
+            margin-top: 20px;
+            width: 100%;
+            height: 500px;
+        }
+        footer {
+            text-align: center;
+            margin-top: 30px;
+        }
+        footer img {
+            max-width: 200px;
+        }
+        @media (max-width: 576px) {
+            footer img {
+                max-width: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <?php if ($orderId && $paylink): ?>
+            <div class="logo-container">
+                <img src="image/12.png" alt="Logo Left">
+                <img src="image/11.png" alt="Logo Right">
+            </div>
+            <div class="text-center order-id">
+                Your Order ID: <?php echo htmlspecialchars($orderId); ?>
+                Amount: <?php echo htmlspecialchars($amount); ?>
+            </div>
+            <iframe src="<?php echo htmlspecialchars($paylink); ?>" title="Payment Gateway"></iframe>
+            <footer>
+                <img src="image/13.png" alt="Footer Logo">
+            </footer>
+        <?php else: ?>
+            <div class="alert alert-danger text-center">
+                <p>Error fetching payment link or payment link not found.</p>
+            </div>
+        <?php endif; ?>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.4.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
+
+
+

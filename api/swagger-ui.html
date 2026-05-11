@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>RockyPayz API Documentation</title>
+<link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist/swagger-ui.css">
+
+<style>
+    body {
+        margin: 0;
+        background: #f7f9fc;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, Arial;
+    }
+
+    /* NAVBAR */
+    .nav {
+        height: 70px;
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 30px;
+        border-bottom: 1px solid #e5e8eb;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .nav img {
+        height: 50px;
+    }
+
+    .nav-links a {
+        margin-left: 25px;
+        text-decoration: none;
+        color: #333;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .nav-links a:hover {
+        color: #007bff;
+    }
+
+    /* Remove whole header section */
+    .header {
+        display: none !important;
+    }
+
+    .swagger-ui .topbar {
+        display: none !important;
+    }
+
+    .swagger-ui .scheme-container,
+    .swagger-ui .errors-wrapper,
+    .swagger-ui .validator {
+        display: none !important;
+    }
+
+    .swagger-ui .opblock {
+        border-radius: 10px;
+        background: white;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        margin-bottom: 20px;
+    }
+
+    .swagger-ui .opblock-tag {
+        font-size: 26px !important;
+        font-weight: 700 !important;
+        background: none !important;
+        border-bottom: 2px solid #eaeaea !important;
+        padding: 10px 0 !important;
+        margin-bottom: 10px !important;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="nav">
+    <img src="https://rockypayz.shop/logo.png" alt="RockyPayz Logo">
+    <div class="nav-links">
+        <a href="https://rockypayz.shop/">Home</a>
+        <a href="https://merchant.rockypayz.shop/login">Login</a>
+    </div>
+</div>
+
+<!-- HIDDEN HEADER SECTION REMOVED -->
+
+<!-- SWAGGER UI -->
+<div id="swagger-ui"></div>
+
+<script src="https://unpkg.com/swagger-ui-dist/swagger-ui-bundle.js"></script>
+
+<script>
+window.onload = function() {
+    SwaggerUIBundle({
+        url: 'specs/swagger.json',
+        dom_id: "#swagger-ui",
+        layout: "BaseLayout",
+        deepLinking: true,
+
+        // Open only the TAGS, keep endpoints collapsed
+        docExpansion: "list",
+
+        tryItOutEnabled: false,
+
+        presets: [
+            SwaggerUIBundle.presets.apis,
+            SwaggerUIBundle.SwaggerUIStandalonePreset
+        ],
+
+        servers: [
+            { url: "https://api.rockypayz.shop/api/v1/" }
+        ]
+    });
+};
+</script>
+
+
+</body>
+</html>

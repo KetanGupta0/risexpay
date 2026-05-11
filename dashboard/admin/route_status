@@ -1,0 +1,470 @@
+<?php
+include('header.php');
+?>
+
+<!-- CSS for custom toggle switch -->
+<style>
+    /* Style for the switch */
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 60px;
+        height: 34px;
+    }
+
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: 0.4s;
+        border-radius: 34px;
+    }
+
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 26px;
+        width: 26px;
+        border-radius: 50%;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        transition: 0.4s;
+    }
+
+    input:checked + .slider {
+        background-color: #4CAF50;
+    }
+
+    input:checked + .slider:before {
+        transform: translateX(26px);
+    }
+
+    /* Label styling */
+    .toggle-label {
+        margin-right: 10px;
+        font-size: 16px;
+    }
+</style>
+
+
+<?php
+
+
+// Query to fetch route statuses
+$sql = "SELECT route, status FROM route_status";
+$result = $con->query($sql);
+
+$routes = [];
+if ($result->num_rows > 0) {
+    while($row = $result->fetch_assoc()) {
+        $routes[] = $row;
+    }
+} else {
+    echo "0 results";
+}
+
+$con->close();
+?>
+
+
+      <!-- Begin Page Content -->
+<div class="container-fluid">
+
+    <!-- Page Heading -->
+    <h1 class="h3 mb-4 text-gray-800">Website Utills</h1>
+
+    <div class="element">
+
+        <div class="container">
+            
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Route Status</h6>
+                </div>
+         <div class="card-body">
+    <?php
+    // Initialize separate arrays for Payin and Payout routes
+    $payinRoutes = [];
+    $payoutRoutes = [];
+    
+    // Loop through fetched routes and categorize them
+    foreach ($routes as $route) {
+        $routeName = $route['route'];
+        $status = $route['status'];
+        $isChecked = ($status == 'active') ? 'checked' : '';
+
+        // Categorize routes into Payin and Payout
+        if (strpos($routeName, 'PI_') === 0) {
+            $payinRoutes[] = ['route' => $routeName, 'status' => $status];
+        } elseif (strpos($routeName, 'PO_') === 0) {
+            $payoutRoutes[] = ['route' => $routeName, 'status' => $status];
+        }
+    }
+    
+    // Display Payin routes inline
+    if (!empty($payinRoutes)) {
+        echo '<h3>Payin</h3>';
+        echo '<div class="payin-container">';
+        foreach ($payinRoutes as $route) {
+            $routeName = str_replace('PI_', '', $route['route']);
+            $status = $route['status'];
+            $isChecked = ($status == 'active') ? 'checked' : '';
+            ?>
+            
+            <!-- Display toggle button for each Payin route inline -->
+            <div class="route-toggle payin-item">
+                <label for="toggle-<?php echo $route['route']; ?>" class="toggle-label"><?php echo $routeName; ?></label>
+                <label class="switch">
+                    <input type="checkbox" id="toggle-<?php echo $route['route']; ?>" <?php echo $isChecked; ?> 
+                        onchange="updateStatus('<?php echo $route['route']; ?>', this.checked)">
+                    <span class="slider round"></span>
+                </label>
+            </div>
+
+            <?php
+        }
+        echo '</div>'; // End payin-container
+    }
+    
+    // Display Payout routes vertically
+    if (!empty($payoutRoutes)) {
+        echo '<h3>Payout</h3>';
+        echo '<div class="payout-container">';
+        foreach ($payoutRoutes as $route) {
+            $routeName = str_replace('PO_', '', $route['route']);
+            $status = $route['status'];
+            $isChecked = ($status == 'active') ? 'checked' : '';
+            ?>
+            
+            <!-- Display toggle button for each Payout route vertically -->
+            <div class="route-toggle payout-item">
+                <label for="toggle-<?php echo $route['route']; ?>" class="toggle-label"><?php echo $routeName; ?></label>
+                <label class="switch">
+                    <input type="checkbox" id="toggle-<?php echo $route['route']; ?>" <?php echo $isChecked; ?> 
+                        onchange="updateStatus('<?php echo $route['route']; ?>', this.checked)">
+                    <span class="slider round"></span>
+                </label>
+            </div>
+
+            <?php
+        }
+        echo '</div>'; // End payout-container
+    }
+    ?>
+</div>
+
+<!-- Add the CSS to style the layout -->
+<style>
+    /* Payin routes - inline */
+    .payin-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px; /* Space between items */
+    }
+
+    .payin-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    /* Payout routes - vertical (default) */
+    .payout-container {
+        display: block;
+    }
+
+    .payout-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px; /* Space between Payout items */
+    }
+</style>
+
+
+
+            </div>
+        </div>
+   
+   
+
+
+
+         <div class="container mb-3">
+             <div class="card">
+                  <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Webiste Logo</h6>
+                </div>
+                 <div class="card-body">
+    <!-- Upload form -->
+    <form action="" method="POST" enctype="multipart/form-data">
+        <label for="logo">Upload Logo:</label><br>
+        <input type="file" name="logo" id="logo" required><br><br>
+        <input type="submit" value="Upload Logo" name="submit">
+    </form>
+</div>
+
+  <?php
+           include 'connection.php';
+    $sql = "SELECT id, logo_name FROM logo_usrpanel ORDER BY id DESC LIMIT 1";  // Change query if needed
+    $result = $con->query($sql);
+    
+    if ($result->num_rows > 0) {
+        // Fetch the first row (assuming there's only one logo name you want)
+        $row = $result->fetch_assoc();
+        $logo_name = $row['logo_name'];  // Store the logo name
+    } else {
+        echo "No logo found.";
+        $logo_name = '';  // Optional: Set an empty string if no logo is found
+    }
+?>
+
+    <img src="uploads/<?php echo $logo_name; ?>" width="150" alt="brand-logo">
+             </div>
+             
+             </div>
+             
+             
+             
+ <?php
+include 'connection.php';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
+    // Retrieve data from the form
+    $cookie = $_POST['cookie'];
+    $upiid =$_POST['upiid'];
+    
+    // Insert data into the free_charge table
+    $query = "INSERT INTO free_charge (cookie, upi_id, status) VALUES ('$cookie', '$upiid', 'deactive')";
+    
+    if (mysqli_query($con, $query)) {
+        echo "New ID successfully inserted!";
+    } else {
+        echo "Error: " . mysqli_error($conn);
+    }
+}
+
+$result = mysqli_query($con, "SELECT cookie, upi_id, status FROM free_charge");
+
+?>
+
+
+<!--<div class="container mt-4">-->
+<!--    <div class="row">-->
+        <!-- Left Side: Form -->
+<!--        <div class="col-md-6">-->
+<!--            <div class="card">-->
+<!--                <div class="card-header py-3">-->
+<!--                    <h6 class="m-0 font-weight-bold text-primary">Add Freecharge ID</h6>-->
+<!--                </div>-->
+<!--                <div class="card-body">-->
+<!--                    <form action="" method="POST">-->
+<!--                        <div class="mb-3">-->
+<!--                            <label for="cookie" class="form-label">Cookie</label>-->
+<!--                            <input type="text" class="form-control" id="cookie" name="cookie" placeholder="Enter cookie" required>-->
+<!--                        </div>-->
+<!--                        <div class="mb-3">-->
+<!--                            <label for="upiid" class="form-label">UPI ID</label>-->
+<!--                            <input type="text" class="form-control" id="upiid" name="upiid" placeholder="Enter UPI ID" required>-->
+<!--                        </div>-->
+<!--                        <button type="submit" class="btn btn-primary" name="submit">Insert New ID</button>-->
+<!--                    </form>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+
+        <!-- Right Side: Table -->
+<!--        <div class="col-md-6">-->
+<!--         <div class="card">-->
+<!--    <div class="card-header py-3">-->
+<!--        <h6 class="m-0 font-weight-bold text-primary">Freecharge Records</h6>-->
+<!--    </div>-->
+<!--    <div class="card-body">-->
+<!--        <div class="table-responsive">-->
+<!--            <table class="table table-bordered table-hover">-->
+<!--                <thead class="thead-light">-->
+<!--                    <tr>-->
+<!--                        <th>Cookie</th>-->
+<!--                        <th>UPI ID</th>-->
+<!--                        <th>Status</th>-->
+<!--                    </tr>-->
+<!--                </thead>-->
+<!--                <tbody>-->
+<!--                    <?php if ($result && mysqli_num_rows($result) > 0): ?>-->
+<!--                        <?php while ($row = mysqli_fetch_assoc($result)): ?>-->
+<!--                            <tr>-->
+<!--                                <td>-->
+<!--                                    <?= htmlspecialchars(strlen($row['cookie']) > 10 ? substr($row['cookie'], 0, 10) . '...' : $row['cookie']); ?>-->
+<!--                                </td>-->
+<!--                                <td><?= htmlspecialchars($row['upi_id']); ?></td>-->
+<!--                                <td>-->
+<!--                                    <button -->
+<!--                                        class="btn toggle-status <?= $row['status'] === 'active' ? 'btn-success' : 'btn-secondary'; ?>" -->
+<!--                                        data-id="<?= $row['id']; ?>"-->
+<!--                                    >-->
+<!--                                        <?= htmlspecialchars($row['status']); ?>-->
+<!--                                    </button>-->
+<!--                                </td>-->
+<!--                            </tr>-->
+<!--                        <?php endwhile; ?>-->
+<!--                    <?php else: ?>-->
+<!--                        <tr>-->
+<!--                            <td colspan="3" class="text-center">No records found</td>-->
+<!--                        </tr>-->
+<!--                    <?php endif; ?>-->
+<!--                </tbody>-->
+<!--            </table>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+
+             
+             
+             
+             
+    </div>
+
+</div>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const toggleButtons = document.querySelectorAll('.toggle-status');
+
+    toggleButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const id = button.getAttribute('data-id');
+
+            fetch('toggle_status_cookie.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `id=${id}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Update the UI
+                    toggleButtons.forEach(btn => {
+                        btn.classList.remove('btn-success');
+                        btn.classList.add('btn-secondary');
+                        btn.textContent = 'inactive';
+                    });
+
+                    button.classList.remove('btn-secondary');
+                    button.classList.add('btn-success');
+                    button.textContent = 'active';
+                }
+            });
+        });
+    });
+});
+
+</script>
+
+        <!-- /.container-fluid -->
+
+      </div>
+      <!-- End of Main Content -->
+
+  <?php include('footer.php') ?>
+  
+  
+ <script>
+// JavaScript to handle toggle state change and update status in the database
+function updateStatus(route, isChecked) {
+    // Set the new status based on the toggle state
+    const status = isChecked ? 'active' : 'deactivate';
+
+    // Use AJAX to update the status in the database
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', 'update_route_status.php', true);
+    xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState == 4 && xhr.status == 200) {
+            // Show an alert after the status is updated successfully
+            if (xhr.responseText.includes('updated successfully')) {
+                alert('Route ' + route + ' has been ' + (isChecked ? 'activated' : 'deactivated') + '!');
+            } else {
+                alert('Error updating status for route ' + route);
+            }
+        }
+    };
+    xhr.send('route=' + route + '&status=' + status);
+}
+</script>
+
+
+
+<?php
+// Database connection (assuming $con is your connection variable)
+include('connection.php'); // Adjust to your actual database connection file
+
+// Directory to store uploaded files
+$uploadDir = 'uploads/';
+
+// Check if the form is submitted
+if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_FILES['logo'])) {
+    // Create the uploads directory if it doesn't exist
+    if (!is_dir($uploadDir)) {
+        mkdir($uploadDir, 0777, true);
+    }
+
+    // Get the file info
+    $fileName = $_FILES['logo']['name'];
+    $fileTmpName = $_FILES['logo']['tmp_name'];
+    $fileSize = $_FILES['logo']['size'];
+    $fileError = $_FILES['logo']['error'];
+
+    // Check if the file has no errors
+    if ($fileError === UPLOAD_ERR_OK) {
+        // Generate a unique name for the file to avoid name conflicts
+        $uniqueFileName = uniqid('logo_', true) . pathinfo($fileName, PATHINFO_EXTENSION);
+
+        // Define the full path to store the file
+        $filePath = $uploadDir . $uniqueFileName;
+
+        // Move the uploaded file to the target directory
+        if (move_uploaded_file($fileTmpName, $filePath)) {
+            echo 'File uploaded successfully!';
+
+            // Optionally, save the file path to the database
+            $query = "INSERT INTO  logo_usrpanel (logo_name) VALUES (?)";
+            $stmt = $con->prepare($query);
+            $stmt->bind_param('s', $uniqueFileName);
+            $stmt->execute();
+            
+            echo '<script type="text/javascript">
+                    alert("File uploaded successfully!");
+                    window.location.href = "route_status.php";
+                  </script>';
+
+        } else {
+          echo '<script type="text/javascript">
+                    alert("Failed to upload");
+                    window.location.href = "route_status.php";
+                  </script>';
+        }
+    } else {
+        echo 'Error uploading the file: ' . $fileError;
+
+        
+    }
+}
+?>
+
+
